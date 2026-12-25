@@ -5,9 +5,8 @@ import { ToastProvider } from "@/components/toast";
 
 export const metadata: Metadata = {
   title: "دفتري الرقمي — محفظة وثائقك في مكان واحد",
-  description:
-   ,"تطبيق وطنية رقمي يجمع وثائق المواطن في بطاقة واحدة برمز QR، ويتيح تحققاً مؤقتاً بموافقة صريحة لمدة 15 دقيقة، وحجز المواعيد والطوابير عن بُعد.",
-manifest: "/manifest.webmanifest",
+  description: "تطبيق وطني رقمي يجمع وثائق المواطن في بطاقة واحدة برمز QR.",
+  manifest: "/manifest.webmanifest",
 };
 
 const themeScript = `
