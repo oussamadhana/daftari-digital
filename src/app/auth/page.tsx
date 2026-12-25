@@ -1,4 +1,4 @@
-import RealAuthForm from "@/components/RealAuthForm";
+import RealAuthForm from "../../../lib/src/components/RealAuthForm";
 
 export const metadata = {
   title: "الدخول والتسجيل — دفتري الرقمي",
