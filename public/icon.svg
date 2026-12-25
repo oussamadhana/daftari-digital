@@ -1,1 +1,28 @@
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e3b66"/>
+      <stop offset="100%" stop-color="#060f1e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#20f0c8"/>
+      <stop offset="100%" stop-color="#2b7bff"/>
+    </linearGradient>
+  </defs>
+  <!-- الخلفية الدائرية المربعة -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- إطار خارجي أنيق -->
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="url(#accent)" stroke-width="8" stroke-opacity="0.5"/>
+  <!-- شكل البطاقة/الدفتر الرقمي -->
+  <rect x="116" y="136" width="280" height="240" rx="32" fill="#0c1d36" stroke="#20f0c8" stroke-width="14"/>
+  <!-- الشريحة الذهبية للبطاقة -->
+  <rect x="156" y="182" width="64" height="46" rx="10" fill="#eab308"/>
+  <!-- خطوط البيانات -->
+  <rect x="242" y="190" width="114" height="14" rx="7" fill="#f1f6fc" opacity="0.9"/>
+  <rect x="242" y="218" width="84" height="12" rx="6" fill="#9eb3cc" opacity="0.7"/>
+  <!-- رمز الحماية/التحقق في الأسفل -->
+  <rect x="156" y="276" width="200" height="14" rx="7" fill="#2b7bff" opacity="0.8"/>
+  <rect x="156" y="308" width="140" height="14" rx="7" fill="#20f0c8"/>
+  <!-- نقطة التحقق -->
+  <circle cx="336" cy="315" r="18" fill="#10b981"/>
+  <path d="M328 315 l6 6 l12 -12" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
