@@ -6,7 +6,8 @@ import { ToastProvider } from "@/components/toast";
 export const metadata: Metadata = {
   title: "دفتري الرقمي — محفظة وثائقك في مكان واحد",
   description:
-    "تطبيق وطنية رقمي يجمع وثائق المواطن في بطاقة واحدة برمز QR، ويتيح تحققاً مؤقتاً بموافقة صريحة لمدة 15 دقيقة، وحجز المواعيد والطوابير عن بُعد.",
+   ,"تطبيق وطنية رقمي يجمع وثائق المواطن في بطاقة واحدة برمز QR، ويتيح تحققاً مؤقتاً بموافقة صريحة لمدة 15 دقيقة، وحجز المواعيد والطوابير عن بُعد.",
+manifest: "/manifest.webmanifest",
 };
 
 const themeScript = `
@@ -32,7 +33,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen">
         <ToastProvider>{children}</ToastProvider>
-      </body>
+     <script
+          dangerouslySetInnerHTML={{
+            __html: `if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js"); }`,
+          }}
+        /> </body>
     </html>
   );
 }
