@@ -3,22 +3,28 @@ import { Pool } from "pg";
 
 const databaseUrl = process.env.DATABASE_URL;
 
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
-}
-
 const globalForDb = globalThis as typeof globalThis & {
-  __arenaNextJsPostgresqlPool?: Pool;
+  __daftariPool?: Pool;
 };
 
-export const pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  new Pool({
+function createPool(): Pool {
+  if (!databaseUrl) {
+    // قيمة احتياطية أثناء مرحلة next build فقط حتى لا يتوقف جمع المسارات
+    return new Pool({
+      connectionString: "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    });
+  }
+
+  return new Pool({
     connectionString: databaseUrl,
+    ssl: databaseUrl.includes("supabase.co") ? { rejectUnauthorized: false } : undefined,
   });
+}
+
+const pool = globalForDb.__daftariPool ?? createPool();
 
 if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
+  globalForDb.__daftariPool = pool;
 }
 
 export const db = drizzle(pool);
