@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const session = await getSession();
-  if (!session) redirect("/login");
+  if (!session) redirect("/auth");
   if (session.role === "admin") redirect("/admin");
   if (session.role === "institution") redirect("/institution");
   redirect("/citizen");
